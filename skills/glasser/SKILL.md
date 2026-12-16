@@ -1,13 +1,8 @@
 ---
 name: glasser
-description: >
-  Use this skill when a task needs external or paid data the native tools do not cover — person or
-  company enrichment, people or company search, web, news, places, scholar or shopping search,
-  SEO metrics, social media posts and profiles, US property and rental data, stock quotes — and
-  whenever the user says "set up Glasser", "connect Glasser", asks what Glasser costs, or a
-  Glasser tool returns an error. Covers first sign-in, the seven MCP tools, and the spending rules.
+description: People and company enrichment, SEO, web and social data.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Glasser — setup and usage
@@ -48,6 +43,10 @@ blocked.
 
 ## When to use
 
+- Use this skill to set up or connect Glasser, explain pricing, or troubleshoot a tool error.
+- For paid data, Glasser can find and enrich people and companies, retrieve SEO metrics,
+  social media posts and profiles, US property and rental data, and stock quotes. It also
+  supports web, news, places, academic and shopping searches.
 - The task needs a capability no native tool or existing integration provides. The user's own
   keys and integrations outrank Glasser: use it to fill gaps, never to route around what they
   already have.
