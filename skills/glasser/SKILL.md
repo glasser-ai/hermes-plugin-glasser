@@ -2,7 +2,7 @@
 name: glasser
 description: People and company enrichment, SEO, web and social data.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Glasser — setup and usage
@@ -29,17 +29,27 @@ The server exposes seven tools, named `mcp__glasser__<tool>` in Hermes:
 
 Node.js 18 or newer must be on the PATH: the bridge runs with `npx`.
 
-1. Call `balance`. If it returns a balance, setup is complete.
+1. Call `balance` to check the connection for free. If it succeeds, go to **After connecting**.
 2. If the bridge has no token yet, it opens the browser at glasser.ai to sign in (or prints the
    URL when it cannot open a browser). Show the user that URL exactly as printed and wait for
    them to approve. The token is stored on this machine by `mcp-remote`; the key it resolves to
    appears at https://app.glasser.ai/keys and can be revoked there.
-3. Call `balance` again. Report the available balance. Do not report key values, workspace names
-   or install paths.
+3. After sign-in, retry `balance` if the first call did not return a balance.
 
 Never ask the user to paste a key. If sign-in fails, report the error the bridge printed; a
 network failure does not mean the key is invalid. Do not offer paid task prompts while setup is
 blocked.
+
+## After connecting
+
+Confirm the connection and report the available balance, even if it is zero. Omit key values,
+workspace names and install paths. If `first_run_reward.description` is present, relay it in
+the user's language. Otherwise, omit rewards. Never call `balance` just to check for rewards.
+
+- If the user requested a task, continue it under the working agreement below.
+- For setup alone, suggest one small task that fits the conversation and wait for the user
+  to choose it. For example, "Would you like a company profile for a domain you provide?"
+  Respect requests to check the connection only.
 
 ## When to use
 
@@ -57,9 +67,9 @@ blocked.
 1. **Search first, then inspect.** `search` with a plain description of the data you need. Pick
    an endpoint and `inspect` it before the first `run`: the schema says what it takes, and the
    price says what one call costs, per clause.
-2. **Name the price before spending.** Say the per-call price and get the user's go-ahead before
-   any run that is speculative, looped, or bulk. Volume parameters (limits, page sizes) start
-   small.
+2. **Name the price before spending.** Quote the inputs, number of calls and per-call price
+   from `inspect`. Wait for the user's approval before a paid `run`. Stay within the approved
+   scope and budget. Start with small limits and page sizes.
 3. **Generate an `idempotency_key` (a UUID) for every `run`.** Retrying with the SAME key returns
    the original run instead of a second charge; the result carries `replayed: true`. A new key
    is a new charge.

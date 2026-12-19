@@ -31,7 +31,7 @@ Requires Hermes 0.20 or newer and Node.js 18+ on the PATH (the connection runs t
 [`mcp-remote`](https://www.npmjs.com/package/mcp-remote), pinned to 0.14.3, which performs the
 browser sign-in for clients that speak stdio only).
 
-From the plugin catalog, once listed:
+From the plugin catalog:
 
 ```bash
 hermes plugins install glasser
@@ -50,18 +50,25 @@ approve it and the token is stored on your machine. The key it resolves to is li
 [app.glasser.ai/keys](https://app.glasser.ai/keys) and can be revoked there. No key is stored in
 this package.
 
-Ask Hermes to use the Glasser `balance` tool to confirm the connection, then try:
+## Check the connection and try one task
 
-- "Using Glasser, find the CTO and VP Engineering at stripe.com with work emails."
-- "Do a competitor research report on notion.so with Glasser: firmographics, news, traffic."
-- "Research keywords for 'ai agent workflow' in the US market with Glasser."
+After sign-in, send this prompt in the new session. The check is free.
+
+> Use the Glasser skill to check my available balance and suggest one small task.
+> Wait for me before spending anything.
+
+Even a zero balance confirms the connection. To try a lookup, pick one prompt:
+
+- "Use Glasser to look up the company profile for stripe.com. Quote one call and wait."
+- "Use Glasser to check US search volume for 'ai agent workflow'. Quote one call and wait."
+- "Use Glasser to check monthly traffic for notion.so. Quote one call and wait."
 
 ## How it charges
 
 Every `run` is charged per the endpoint's published price, shown by `inspect` before the call,
-and reported back as an exact `charge_usd`. The skill makes the agent name the price and ask
-before speculative, looped or bulk runs, and generate an idempotency key for every run so a
-retry never pays twice.
+and reported back as an exact `charge_usd`. The skill tells Hermes to quote the scope and price
+and wait for approval before spending. Hermes has no separate payment prompt. Retrying the
+same request with the same idempotency key avoids a second charge.
 
 ## Alternatives
 
